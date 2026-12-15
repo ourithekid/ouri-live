@@ -69,6 +69,8 @@ body.bl #stage{top:auto;bottom:18px;left:18px;transform:scale(var(--s));transfor
 .rec .row div{padding:7px 15px;border-radius:12px;background:rgba(255,255,255,.1);font:800 18px Inter}.rec .row div:first-child{background:linear-gradient(90deg,rgba(255,200,58,.45),rgba(255,200,58,.15))}
 #cf{position:fixed;inset:0;pointer-events:none}
 </style></head><body>
+<div id="dbg" style="position:fixed;left:0;top:0;right:0;z-index:99999;background:#b00;color:#fff;font:700 16px Arial;padding:6px;display:none"></div>
+<script data-cfasync="false">window.onerror=function(m,u,l,c){var d=document.getElementById("dbg");d.style.display="block";d.textContent="HYPE ERROR: "+m+" (line "+l+")"};window.addEventListener("unhandledrejection",function(e){var d=document.getElementById("dbg");d.style.display="block";d.textContent="HYPE ERROR: "+(e.reason&&e.reason.message||e.reason)})</script>
 <div id="stage"><div class="card" id="card">
  <div id="live">
   <div class="hd">
@@ -80,7 +82,7 @@ body.bl #stage{top:auto;bottom:18px;left:18px;transform:scale(var(--s));transfor
  </div>
  <div class="rec" id="rec"><div class="hd2"><img class="logo" src="/IMG_4818.png" alt=""><h2>HYPE TRAIN COMPLETE</h2></div><div class="big" id="rlvl">LEVEL 1</div><p id="rsum"></p><div class="row" id="rtop"></div></div>
 </div><div class="banner" id="ban"></div></div><canvas id="cf"></canvas>
-<script>
+<script data-cfasync="false">
 var Q=new URLSearchParams(location.search),CFG=/*CFG*/;
 var hypeCore=/*CORE*/;
 document.documentElement.style.setProperty("--s",Number(Q.get("scale"))||1);if(Q.get("pos"))document.body.className=Q.get("pos");
