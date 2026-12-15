@@ -1,3 +1,4 @@
+
 import crypto from "node:crypto";
 import { hypeState, hypeAdd, hypeReset, hypeCore, HYPE } from "./hypelib.mjs";
 export const config = { path: "/api/hype" };
@@ -22,7 +23,7 @@ export default async (req) => {
 };
 
 const PAGE = String.raw`<!doctype html><html><head><meta charset="utf-8"><title>Hype Train</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@600;800&display=swap" rel="stylesheet">
 <style>
 :root{--red:#e0121b;--red2:#8e0710;--gold:#ffc83a;--gold2:#b87414;--neon:#53fc18;--ink:#f4f6fa;--s:1}
 *{box-sizing:border-box}html,body{margin:0;background:transparent;overflow:hidden;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
@@ -68,6 +69,30 @@ body.bl #stage{top:auto;bottom:18px;left:18px;transform:scale(var(--s));transfor
 .rec .big{font:400 78px/1.05 Anton,Impact,sans-serif;background:linear-gradient(180deg,#fff2b0,var(--gold) 50%,var(--gold2));-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(0,0,0,.6))}.rec .row{display:flex;justify-content:center;gap:10px;margin-top:10px;flex-wrap:wrap}
 .rec .row div{padding:7px 15px;border-radius:12px;background:rgba(255,255,255,.1);font:800 18px Inter}.rec .row div:first-child{background:linear-gradient(90deg,rgba(255,200,58,.45),rgba(255,200,58,.15))}
 #cf{position:fixed;inset:0;pointer-events:none}
+/* NEON OUTLINE look (matches the sub / follower overlays) */
+.card{background:rgba(6,8,12,.34);border:2px solid var(--gold);border-radius:22px;
+ box-shadow:0 0 0 1px rgba(255,200,58,.25),0 0 18px rgba(255,200,58,.55),0 0 46px rgba(255,200,58,.25),inset 0 0 22px rgba(255,200,58,.10)}
+.card:before{background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.09) 50%,transparent 62%);background-size:300% 100%}
+.logo{border-radius:50%;box-shadow:0 0 0 2px var(--gold),0 0 16px rgba(255,200,58,.7)}
+.ttl{font:700 34px/1 Poppins,Inter,sans-serif;letter-spacing:.04em;color:#fff;text-shadow:0 0 14px rgba(255,200,58,.75),0 2px 4px rgba(0,0,0,.8)}
+.sub{font:700 13px Poppins,Inter,sans-serif;letter-spacing:.16em;color:var(--gold);text-shadow:0 0 10px rgba(255,200,58,.6),0 1px 3px #000}
+.lvl{font:700 28px/1 Poppins,Inter,sans-serif;letter-spacing:.03em;padding:9px 18px;border-radius:999px;color:#fff;background:rgba(255,200,58,.12);border:2px solid var(--gold);text-shadow:0 0 12px rgba(255,200,58,.9),0 2px 3px #000;box-shadow:0 0 14px rgba(255,200,58,.6),inset 0 0 12px rgba(255,200,58,.25)}
+.tl{font:700 12px Poppins,Inter,sans-serif;letter-spacing:.2em;color:var(--gold);text-shadow:0 0 8px rgba(255,200,58,.6),0 1px 3px #000}
+.time{font:700 56px/1 Poppins,Inter,sans-serif;letter-spacing:.01em;color:#fff;text-shadow:0 0 18px rgba(255,200,58,.7),0 3px 6px rgba(0,0,0,.85)}.time.low{color:#ff6a6a;text-shadow:0 0 18px rgba(255,40,40,.9),0 3px 6px #000}
+.bar{background:rgba(0,0,0,.35);border:2px solid var(--gold);box-shadow:0 0 14px rgba(255,200,58,.45),inset 0 0 14px rgba(0,0,0,.6)}
+.fill{background:linear-gradient(90deg,var(--red2),var(--red) 55%,#ff8a3a);box-shadow:0 0 20px rgba(255,90,40,.85)}
+.fill:before{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0))}
+.fill:after{background:linear-gradient(90deg,rgba(255,226,140,0),rgba(255,226,140,.9))}
+.ptxt{font:700 24px Poppins,Inter,sans-serif;text-shadow:0 2px 4px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.9)}
+.tick{font:600 19px/1.4 Poppins,Inter,sans-serif;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.95)}.tick b{color:var(--gold);font-weight:700;text-shadow:0 0 10px rgba(255,200,58,.6),0 1px 3px #000}.tick i{text-shadow:0 0 10px rgba(83,252,24,.6),0 1px 3px #000}
+.top div{font:700 17px Poppins,Inter,sans-serif;background:rgba(255,255,255,.05);border:1px solid rgba(255,200,58,.35);text-shadow:0 1px 3px #000}
+.top div:first-child{background:rgba(255,200,58,.14);border-color:var(--gold);box-shadow:0 0 12px rgba(255,200,58,.45)}
+.top u{font:700 14px Poppins,sans-serif}
+.banner div{font:800 70px/1 Poppins,Inter,sans-serif;letter-spacing:.03em;background:none;-webkit-background-clip:initial;color:#fff;filter:none;text-shadow:0 0 12px var(--gold),0 0 30px rgba(255,200,58,.9),0 4px 8px #000}
+.banner small{font:700 24px Poppins,Inter,sans-serif;color:var(--gold)}
+.rec h2{font:700 32px Poppins,Inter,sans-serif;letter-spacing:.04em;color:#fff;text-shadow:0 0 14px rgba(255,200,58,.75),0 2px 4px #000}.rec p{font:600 21px Poppins,Inter,sans-serif;color:#fff;text-shadow:0 1px 4px #000}
+.rec .big{font:800 72px/1.05 Poppins,Inter,sans-serif;background:none;-webkit-background-clip:initial;color:#fff;filter:none;text-shadow:0 0 14px var(--gold),0 0 34px rgba(255,200,58,.8),0 4px 8px #000}
+.rec .row div{font:700 18px Poppins,Inter,sans-serif;background:rgba(255,255,255,.05);border:1px solid rgba(255,200,58,.4)}.rec .row div:first-child{background:rgba(255,200,58,.16);border-color:var(--gold);box-shadow:0 0 12px rgba(255,200,58,.4)}
 </style></head><body>
 <div id="dbg" style="position:fixed;left:0;top:0;right:0;z-index:99999;background:#b00;color:#fff;font:700 16px Arial;padding:6px;display:none"></div>
 <script data-cfasync="false">window.__name=function(f){return f};window.onerror=function(m,u,l,c){var d=document.getElementById("dbg");d.style.display="block";d.textContent="HYPE ERROR: "+m+" (line "+l+")"};window.addEventListener("unhandledrejection",function(e){var d=document.getElementById("dbg");d.style.display="block";d.textContent="HYPE ERROR: "+(e.reason&&e.reason.message||e.reason)})</script>
