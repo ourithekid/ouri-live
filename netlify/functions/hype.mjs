@@ -1,4 +1,3 @@
-
 import crypto from "node:crypto";
 import { hypeState, hypeAdd, hypeReset, hypeCore, HYPE } from "./hypelib.mjs";
 export const config = { path: "/api/hype" };
@@ -93,6 +92,18 @@ body.bl #stage{top:auto;bottom:18px;left:18px;transform:scale(var(--s));transfor
 .rec h2{font:700 32px Poppins,Inter,sans-serif;letter-spacing:.04em;color:#fff;text-shadow:0 0 14px rgba(255,200,58,.75),0 2px 4px #000}.rec p{font:600 21px Poppins,Inter,sans-serif;color:#fff;text-shadow:0 1px 4px #000}
 .rec .big{font:800 72px/1.05 Poppins,Inter,sans-serif;background:none;-webkit-background-clip:initial;color:#fff;filter:none;text-shadow:0 0 14px var(--gold),0 0 34px rgba(255,200,58,.8),0 4px 8px #000}
 .rec .row div{font:700 18px Poppins,Inter,sans-serif;background:rgba(255,255,255,.05);border:1px solid rgba(255,200,58,.4)}.rec .row div:first-child{background:rgba(255,200,58,.16);border-color:var(--gold);box-shadow:0 0 12px rgba(255,200,58,.4)}
+
+.sub,#ptxt,.ptxt,.top{display:none!important}
+.ft{margin-top:12px}.tick{min-height:0;font:600 21px/1.45 Poppins,Inter,sans-serif;text-align:center}.tick i{display:none}.tick div{transform:none}.tick b{font-weight:700}
+.card{padding:18px 22px 20px}
+
+.logo{display:none}
+.hd{align-items:flex-end;gap:0}
+.hd>div:nth-child(2){position:absolute;left:0;top:-4px}.ttl{font-size:20px;letter-spacing:.14em}
+.lvl{font:800 78px/1 Poppins,sans-serif;padding:14px 34px;margin-top:30px;border-radius:26px}
+.tw{margin-top:30px}.time{font-size:96px}.tl{font-size:15px}
+.bar{height:54px;border-radius:27px;margin-top:18px}.fill{border-radius:27px}
+.card{padding:26px 28px 24px}
 </style></head><body>
 <div id="dbg" style="position:fixed;left:0;top:0;right:0;z-index:99999;background:#b00;color:#fff;font:700 16px Arial;padding:6px;display:none"></div>
 <script data-cfasync="false">window.__name=function(f){return f};window.onerror=function(m,u,l,c){var d=document.getElementById("dbg");d.style.display="block";d.textContent="HYPE ERROR: "+m+" (line "+l+")"};window.addEventListener("unhandledrejection",function(e){var d=document.getElementById("dbg");d.style.display="block";d.textContent="HYPE ERROR: "+(e.reason&&e.reason.message||e.reason)})</script>
@@ -132,7 +143,7 @@ function render(st,now){
  card.classList.toggle("in",live||showRec);
  $("live").style.display=live||!showRec?"block":"none";$("rec").style.display=showRec&&!live?"block":"none";
  if(live){
-  $("lvl").textContent="LVL "+st.level;var left=st.end-now;$("time").textContent=fmtT(left);$("time").classList.toggle("low",left<30000);
+  $("lvl").textContent="LEVEL "+st.level;var left=st.end-now;$("time").textContent=fmtT(left);$("time").classList.toggle("low",left<30000);
   $("fill").style.width=Math.min(100,st.pts/st.goal*100)+"%";$("ptxt").textContent=st.pts.toLocaleString()+" / "+st.goal.toLocaleString();
   var key=(st.last||[]).map(function(l){return l.t}).join(",");if(key!==tickKey){tickKey=key;$("tick").innerHTML=(st.last||[]).slice(0,3).map(function(l){return"<div><b>"+esc(l.n)+"</b> "+what(l)+" <i>+"+l.p.toLocaleString()+"</i></div>"}).join("")}
   var top=st.top||(function(){var w=st.who||{};return Object.keys(w).map(function(k){return{n:k,p:w[k].p}}).sort(function(a,b){return b.p-a.p}).slice(0,3)})();
