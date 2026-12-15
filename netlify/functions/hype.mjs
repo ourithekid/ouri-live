@@ -70,7 +70,7 @@ body.bl #stage{top:auto;bottom:18px;left:18px;transform:scale(var(--s));transfor
 #cf{position:fixed;inset:0;pointer-events:none}
 </style></head><body>
 <div id="dbg" style="position:fixed;left:0;top:0;right:0;z-index:99999;background:#b00;color:#fff;font:700 16px Arial;padding:6px;display:none"></div>
-<script data-cfasync="false">window.onerror=function(m,u,l,c){var d=document.getElementById("dbg");d.style.display="block";d.textContent="HYPE ERROR: "+m+" (line "+l+")"};window.addEventListener("unhandledrejection",function(e){var d=document.getElementById("dbg");d.style.display="block";d.textContent="HYPE ERROR: "+(e.reason&&e.reason.message||e.reason)})</script>
+<script data-cfasync="false">window.__name=function(f){return f};window.onerror=function(m,u,l,c){var d=document.getElementById("dbg");d.style.display="block";d.textContent="HYPE ERROR: "+m+" (line "+l+")"};window.addEventListener("unhandledrejection",function(e){var d=document.getElementById("dbg");d.style.display="block";d.textContent="HYPE ERROR: "+(e.reason&&e.reason.message||e.reason)})</script>
 <div id="stage"><div class="card" id="card">
  <div id="live">
   <div class="hd">
