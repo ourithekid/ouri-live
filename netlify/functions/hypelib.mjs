@@ -5,8 +5,9 @@ const pub = () => getStore("ouri");
 // ---- TUNE THE TRAIN HERE ----
 export const HYPE = {
   levelSec: 180,     // timer for each level (3:00). Filling the bar = next level and the timer resets to this
-  extraSec: 15,      // every gifted sub / KICKs adds this many seconds to the clock...
-  maxSec: 300,       // ...but the clock never goes over this
+  extraSec: 15,      // a new sub / resub adds this many seconds
+  kickSec: 15,       // EACH KICK adds this many seconds (100 KICKs = 1500s, capped by maxSec)
+  maxSec: 300,       // the clock never goes over this (5:00)
   subPts: 100,       // points per gifted sub
   resubPts: 25,      // points for a new sub / resub (they don't start a train, they just feed one)
   kickPer: 5,        // 5 KICKs = 1 point  (500 KICKs = 100 points = one gifted sub)
@@ -39,13 +40,17 @@ export function hypeCore(st, act, now, C) {
     st.subs = 0; st.kicks = 0; st.who = {}; st.last = []; st.ended = null; push({ type: "start", name: nm });
   }
   if (act.kind === "sub") st.subs += amt; else if (act.kind === "kicks") st.kicks += amt;
-  if (pts <= 0) return st;
+  var applyTime = function () {
+    if (act.kind === "sub") { if (amt > 0) st.end = Math.max(st.end, now + C.levelSec * 1000); }   // a gifted sub resets the clock to full (never shortens it)
+    else { var add = act.kind === "kicks" ? amt * C.kickSec : C.extraSec; if (add > 0) st.end = Math.min(st.end + add * 1000, now + C.maxSec * 1000); }
+  };
+  if (pts <= 0) { applyTime(); return st; }
   var w = st.who[nm] || (st.who[nm] = { p: 0, s: 0, k: 0 }); w.p += pts; if (act.kind === "sub") w.s += amt; else if (act.kind === "kicks") w.k += amt;
   st.last.unshift({ n: nm, k: act.kind, a: amt, p: pts, t: now }); st.last = st.last.slice(0, 6);
   st.pts += pts; var lv = 0;
   while (st.pts >= st.goal) { st.pts -= st.goal; st.level++; st.goal = G(st.level); lv++; }
   if (lv) { st.end = now + C.levelSec * 1000; push({ type: "level", level: st.level, name: nm }); }
-  else st.end = Math.min(st.end + C.extraSec * 1000, now + C.maxSec * 1000);
+  else applyTime();
   return st;
 }
 
