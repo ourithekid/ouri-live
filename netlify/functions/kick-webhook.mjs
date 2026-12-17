@@ -1,6 +1,7 @@
 import { getStore } from "@netlify/blobs";
 import crypto from "node:crypto";
 import { hypeAdd } from "./hypelib.mjs";
+import { todayAdd, todayStreamStarted } from "./todaylib.mjs";
 import { ddCommand, kickCredit, kickLinkTry, kickChatReward, kstateSet, SUB_CREDIT, KICK_CREDIT } from "./ovlib.mjs";
 export const config = { path: "/api/kick-webhook" };
 
@@ -142,19 +143,23 @@ export default async (req) => {
       const gn = Array.isArray(b.giftees) && b.giftees.length ? b.giftees.length : 1;
       if (!g.is_anonymous && g.username) { await bump("subs", g.username, gn); await kickCredit(g.username, gn * SUB_CREDIT); }
       try { await hypeAdd("sub", g.is_anonymous ? "Anonymous" : g.username, gn); } catch (e) { await log({ type, verified: true, note: "hype error: " + e.message }); }
+      try { await todayAdd("sub", g.is_anonymous ? "Anonymous" : g.username, gn); } catch (e) { await log({ type, verified: true, note: "today error: " + e.message }); }
       await log({ type, verified: true, note: (g.is_anonymous ? "anonymous" : g.username) + " x" + gn + (g.is_anonymous ? "" : " = " + gn * SUB_CREDIT + " sound credits") });
     } else if (type === "channel.subscription.renewal" || type === "channel.subscription.new") {
       const sb = b.subscriber || {};
       if (sb.username) await kickCredit(sb.username, SUB_CREDIT);
       try { await hypeAdd("resub", sb.username, 1); } catch (e) { await log({ type, verified: true, note: "hype error: " + e.message }); }
+      try { await todayAdd("resub", sb.username, 1); } catch (e) { await log({ type, verified: true, note: "today error: " + e.message }); }
       await log({ type, verified: true, note: sb.username + " sub/resub = " + SUB_CREDIT + " sound credits" });
     } else if (type === "kicks.gifted") {
       const sd = b.sender || {}, amt = Number((b.gift || {}).amount || 0);
       await bump("kicks", sd.username, amt); await kickCredit(sd.username, amt * KICK_CREDIT);
       try { await hypeAdd("kicks", sd.username, amt); } catch (e) { await log({ type, verified: true, note: "hype error: " + e.message }); }
+      try { await todayAdd("kicks", sd.username, amt); } catch (e) { await log({ type, verified: true, note: "today error: " + e.message }); }
       await log({ type, verified: true, note: sd.username + " " + amt });
     } else if (type === "livestream.status.updated") {
       try { await kstateSet(b.is_live !== false, b.started_at ? Date.parse(b.started_at) || b.started_at : Date.now(), true); } catch {}
+      if (b.is_live !== false) { try { await todayStreamStarted(); } catch (e) {} }
       // stream ended -> add a "waiting for a link" entry in the VODS tab (owner attaches the Kick VOD link later)
       if (b.is_live === false) {
         const ps = getStore({ name: "ouri-private", consistency: "strong" });
