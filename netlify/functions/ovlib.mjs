@@ -115,6 +115,7 @@ export async function kickChatReward(name, text, origin) {
   const id = e.id, kp = await kpGet(id), now = Date.now(), day = eDay(), t = String(text || "").trim();
   let dirty = false;
   const sg = song(t);
+  if (!(kp.ad || []).includes(day)) { kp.ad = (kp.ad || []).concat(day).slice(-14); dirty = true; }   // any Kick chat message keeps the day streak alive
   if (/^!(checkin|check-in|daily)\b/i.test(t)) {
     if (kp.ci !== day) { kp.ci = day; kp.a = (kp.a || 0) + KCI_PTS; kp.days = (kp.days || []).concat(day).slice(-14); dirty = true; }
   } else if (sg !== null) {
